@@ -23,9 +23,38 @@ public class RequestController {
     }
 
     @GetMapping("/person")
-    public Person getrPerson(){
+    public Person getPerson(){
          Person person= new Person(19,"rons");
          return person;
+    }
+
+    @GetMapping("/calculator")
+    public Calculator calculate(@RequestParam float num1, @RequestParam float num2, @RequestParam String operation)
+    {
+        float result =0;
+        String operationType = operation.toLowerCase();
+
+        if(operationType.equals("divide")&&num2==0){
+            return new Calculator(0, "Can't divide by zero");
+        }
+        switch (operationType)
+        {
+            case "add":
+                result = num1 + num2;
+                break;
+            case "subtract":
+                result = num1 - num2;
+                break;
+            case "multiply":
+                result = num1 * num2;
+                break;
+            case "divide":
+                result = num1 / num2;
+                break;
+            default:
+                return new Calculator(0, "Not an operator");
+        }
+        return new Calculator(result,operationType);
     }
 }
 
