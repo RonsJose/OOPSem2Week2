@@ -1,9 +1,11 @@
 package ie.atu.oopsem2week2;
 
 public class Person {
+    //Declaring variables
     private String name;
     private Integer age;
 
+    //Constructors
     public Person(Integer age, String name) {
         this.age = age;
         this.name = name;
@@ -12,6 +14,8 @@ public class Person {
         this.age = 0;
         this.name = "";
     }
+
+    ///Setters and getters
 
     public String getName() {
         return name;
